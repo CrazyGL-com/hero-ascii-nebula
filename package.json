@@ -1,7 +1,7 @@
 {
 	"name": "@crazygl/hero-ascii-nebula",
-	"version": "0.1.0",
-	"description": "A drifting nebula rendered entirely as ASCII glyphs on a character grid. The pointer reveals denser, larger, slightly-rotated glyphs — hidden structure in the cloud.",
+	"version": "0.1.1",
+	"description": "ASCII Nebula — The whole background is a grid of ASCII glyphs that, from afar, reads as a soft drifting nebula — dense glyphs where the cloud is thick, sparse where it thins. The pointer locally reveals hidden… A customizable CrazyGL animated hero section — WebGL, React, drop-in.",
 	"type": "module",
 	"main": "./dist/index.js",
 	"module": "./dist/index.js",
@@ -21,7 +21,7 @@
 		"LICENSE"
 	],
 	"dependencies": {
-		"@crazygl/core": "^0.1.0"
+		"@crazygl/core": "^0.1.1"
 	},
 	"peerDependencies": {
 		"react": ">=18",
@@ -36,5 +36,32 @@
 	},
 	"publishConfig": {
 		"access": "public"
+	},
+	"keywords": [
+		"ascii",
+		"nebula",
+		"text",
+		"noise",
+		"cloud",
+		"interactive",
+		"pointer",
+		"monospace",
+		"premium",
+		"ascii-nebula",
+		"crazygl",
+		"hero",
+		"hero-section",
+		"webgl",
+		"react",
+		"animation",
+		"ui",
+		"landing-page",
+		"frontend",
+		"component",
+		"canvas",
+		"three"
+	],
+	"bugs": {
+		"url": "https://github.com/crazygl-com/hero-ascii-nebula/issues"
 	}
 }
