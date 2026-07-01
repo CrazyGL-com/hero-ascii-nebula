@@ -1,0 +1,250 @@
+{
+	"name": "ASCII Nebula",
+	"slug": "ascii-nebula",
+	"version": 1,
+	"description": "The whole background is a grid of ASCII glyphs that, from afar, reads as a soft drifting nebula \u2014 dense glyphs where the cloud is thick, sparse where it thins. The pointer locally reveals hidden structure: nearby glyphs grow larger, rotate slightly, and switch to denser symbols.",
+	"dependencies": [],
+	"authorName": "@ybouane",
+	"authorUrl": "https://x.com/ybouane",
+	"tags": [
+		"ascii",
+		"nebula",
+		"text",
+		"noise",
+		"cloud",
+		"interactive",
+		"pointer",
+		"monospace",
+		"premium"
+	],
+	"category": "Premium",
+	"featured": true,
+	"dateCreated": 1781913600000,
+	"poster": "/images/heroes/ascii-nebula.png",
+	"install": {
+		"package": "@crazygl/hero-ascii-nebula"
+	},
+	"config": {
+		"managedWidth": true,
+		"innerWidth": 1180,
+		"managedHeight": true,
+		"defaultHeight": 720,
+		"styleInheritance": "none",
+		"usesCanvas": true,
+		"usesWebGL": false,
+		"usesThree": false,
+		"pointerTracking": true,
+		"resizeTracking": true,
+		"scrollTracking": false,
+		"interactive": true,
+		"supportsTransparency": true,
+		"supportsFontCustomization": true,
+		"interactivityModes": [
+			"pointer",
+			"none"
+		],
+		"interactivity": "pointer"
+	},
+	"customizer": {
+		"sections": [
+			{
+				"label": "Content",
+				"fields": [
+					{
+						"id": "contentType",
+						"label": "Content Type",
+						"type": "select",
+						"default": "heading",
+						"options": [
+							{
+								"label": "Heading",
+								"value": "heading"
+							},
+							{
+								"label": "Two Columns",
+								"value": "two-columns"
+							},
+							{
+								"label": "Custom",
+								"value": "custom"
+							}
+						]
+					},
+					{
+						"id": "heading",
+						"label": "Heading",
+						"type": "text",
+						"default": "Hidden structure.",
+						"showWhen": {
+							"contentType": "heading"
+						}
+					},
+					{
+						"id": "subheading",
+						"label": "Subheading",
+						"type": "textarea",
+						"default": "From across the room it is a cloud of light. Up close \u2014 under your cursor \u2014 the glyphs grow, turn, and condense, revealing the structure that was always there.",
+						"showWhen": {
+							"contentType": "heading"
+						}
+					},
+					{
+						"id": "column1",
+						"label": "Column 1",
+						"type": "node",
+						"default": "<h2>A nebula made of type</h2><p>Domain-warped noise drives a character grid. Thick cloud picks dense glyphs, thin cloud fades to dots and spaces.</p>",
+						"showWhen": {
+							"contentType": "two-columns"
+						}
+					},
+					{
+						"id": "column2",
+						"label": "Column 2",
+						"type": "node",
+						"default": "<h2>The cursor reveals detail</h2><p>Within a soft radius the glyphs scale up, rotate, and switch to denser symbols \u2014 higher fidelity where you look.</p>",
+						"showWhen": {
+							"contentType": "two-columns"
+						}
+					},
+					{
+						"id": "content",
+						"label": "Content",
+						"type": "node",
+						"default": "<h1>Hidden structure.</h1>",
+						"showWhen": {
+							"contentType": "custom"
+						}
+					}
+				]
+			},
+			{
+				"label": "Nebula",
+				"fields": [
+					{
+						"id": "densityRamp",
+						"label": "Density ramp",
+						"type": "text",
+						"default": " .:+*#@",
+						"description": "Glyphs ordered from thinnest (left, usually a space) to densest (right). Cloud brightness picks a glyph along this ramp."
+					},
+					{
+						"id": "customChars",
+						"label": "Custom characters",
+						"type": "text",
+						"default": "",
+						"description": "Optional brand characters. When set, these replace the density ramp entirely \u2014 order them thin \u2192 dense. Leave empty to use the ramp above."
+					},
+					{
+						"id": "cellSize",
+						"label": "Cell size",
+						"type": "slider",
+						"default": 12,
+						"min": 8,
+						"max": 28,
+						"step": 1,
+						"unit": "px",
+						"description": "Size of each character cell in CSS pixels. Smaller cells read as a finer, denser nebula."
+					},
+					{
+						"id": "cloudScale",
+						"label": "Cloud scale",
+						"type": "slider",
+						"default": 1,
+						"min": 0.2,
+						"max": 3,
+						"step": 0.05,
+						"description": "Spatial frequency of the cloud. Lower = big soft billows; higher = tighter, busier structure."
+					},
+					{
+						"id": "driftSpeed",
+						"label": "Drift speed",
+						"type": "slider",
+						"default": 0.3,
+						"min": 0,
+						"max": 2,
+						"step": 0.05,
+						"description": "How fast the nebula evolves and drifts. 0 freezes it into a still poster frame."
+					},
+					{
+						"id": "contrast",
+						"label": "Contrast",
+						"type": "slider",
+						"default": 1.4,
+						"min": 0.5,
+						"max": 3,
+						"step": 0.05,
+						"description": "Tonal contrast of the cloud. Higher pushes thick regions denser and thin regions emptier."
+					}
+				]
+			},
+			{
+				"label": "Color",
+				"fields": [
+					{
+						"id": "glyphColor",
+						"label": "Glyph colour",
+						"type": "color",
+						"default": "#c9c2ff",
+						"description": "Colour of the glyphs. Pale violet-white reads as a luminous nebula."
+					},
+					{
+						"id": "backgroundColor",
+						"label": "Background",
+						"type": "color",
+						"default": "#06060b",
+						"showWhen": {
+							"transparent": false
+						},
+						"description": "Backdrop behind the glyphs. Near-black sells the depth of space."
+					}
+				]
+			},
+			{
+				"label": "Pointer",
+				"fields": [
+					{
+						"id": "revealRadius",
+						"label": "Reveal radius",
+						"type": "slider",
+						"default": 0.34,
+						"min": 0.05,
+						"max": 0.6,
+						"step": 0.01,
+						"description": "Radius of the cursor's influence, in fractions of the hero's smaller side."
+					},
+					{
+						"id": "revealStrength",
+						"label": "Reveal strength",
+						"type": "slider",
+						"default": 0.7,
+						"min": 0,
+						"max": 2,
+						"step": 0.05,
+						"description": "How strongly the cursor condenses and enlarges nearby glyphs. 0 disables the reveal."
+					},
+					{
+						"id": "glyphRotate",
+						"label": "Glyph rotation",
+						"type": "slider",
+						"default": 0.4,
+						"min": 0,
+						"max": 1,
+						"step": 0.05,
+						"description": "How much revealed glyphs rotate. 0 keeps them upright; 1 swirls them with the cloud."
+					}
+				]
+			},
+			{
+				"label": "Backdrop",
+				"fields": [
+					{
+						"id": "transparent",
+						"label": "Transparent background",
+						"type": "toggle",
+						"default": false
+					}
+				]
+			}
+		]
+	}
+}
